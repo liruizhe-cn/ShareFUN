@@ -112,6 +112,14 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for Caddy/Nginx HTTPS reverse-proxy templat
 
 ---
 
+## 🤝 Contributors
+
+- **Calvin** ([@liruizhe-cn](https://github.com/liruizhe-cn)) — Creator, Product Vision & Maintainer
+- **Antigravity** (Google DeepMind) — Architecture, UI/UX, Multilingual Engineering & Open-Source Release
+- **Codex** (OpenAI) — Co-Engineering, Reliability Audits, Regression Testing & Hardening
+
+---
+
 ## 📄 License & Credits
 
 - Released under the **[MIT License](./LICENSE)**.

@@ -112,6 +112,14 @@ HTTPS リバースプロキシ（Caddy / Nginx）、systemd 化、バックア�
 
 ---
 
+## 🤝 コントリビューター
+
+- **Calvin** ([@liruizhe-cn](https://github.com/liruizhe-cn)) — プロジェクト創設者・プロダクトオーナー・メンテナー
+- **Antigravity** (Google DeepMind) — アーキテクチャ設計・UI/UX・多言語実装・オープンソース公開
+- **Codex** (OpenAI) — 共同エンジニアリング・信頼性レビュー・回帰テスト・品質改善
+
+---
+
 ## 📄 ライセンスと謝辞
 
 - 本プロジェクトは **[MIT License](./LICENSE)** のもとで公開されています。

@@ -115,6 +115,14 @@ cat ./data/meta/.setup-token
 
 ---
 
+## 🤝 贡献者
+
+- **Calvin** ([@liruizhe-cn](https://github.com/liruizhe-cn)) — 项目发起人、产品定义与维护者
+- **Antigravity** (Google DeepMind) — 架构设计、交互与多语言实现、开源发布工程
+- **Codex** (OpenAI) — 工程协作、可靠性审查、测试与性能打磨
+
+---
+
 ## 📄 开源协议与致谢
 
 - 本项目基于 **[MIT License](./LICENSE)** 开源，可自由用于个人自建、二次开发与商业部署。
