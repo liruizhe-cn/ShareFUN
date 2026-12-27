@@ -1,0 +1,44 @@
+/* ShareFUN 2.0. Quiet surfaces, one accent and a second colour for receipts. */
+html {
+  --bg: #fafbfd;
+  --sheet: #fff;
+  --bad: #ad3028;
+  --out: cubic-bezier(0.2, 0.78, 0.22, 1);
+  --hover-fill: #f1f5fb;
+  --shadow: #225ce533;
+  --lift: 0 1px 2px #0e214014, 0 4px 13px #0c245307;
+  --ink: #10172a;
+  --sec: #526076;
+  --dim: #647086;
+  --line: #dee4ef;
+  --soft: #edf1f7;
+  --blue: #174ed6;
+  --on: #fff;
+  --good: #137151;
+  --hint: #e9f0ff;
+  --spring: cubic-bezier(0.18, 0.74, 0.23, 1);
+  --motion-glide: cubic-bezier(0.2, 0.72, 0.17, 1);
+  --brand-gradient: linear-gradient(128deg, #1c60ed, #174bdb);
+  --veil: color-mix(in srgb, var(--sheet) 90%, transparent);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+html.dark,
+html[data-theme='dark'] {
+  --bg: #0b0f17;
+  --bad: #ff9b8d;
+  --hover-fill: #121924;
+  --lift: 0 1px 3px #0005, 0 5px 20px #0002;
+  --shadow: #3175ff29;
+  --sheet: #151b27;
+  --ink: #f1f5fc;
+  --sec: #b3bfd0;
+  --dim: #99a8be;
+  --line: #273142;
+  --blue: #95bdff;
+  --hint: #1b2d4c;
+  --soft: #1b2332;
+  --good: #7adfbc;
+  --on: #061831;
+  --brand-gradient: linear-gradient(128deg, #a6caff, #88b4ff);
+}

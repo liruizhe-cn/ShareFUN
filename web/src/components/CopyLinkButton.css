@@ -1,0 +1,22 @@
+.manual-copy textarea {
+  margin-top: 8px;
+  padding: 12px;
+  line-height: 1.5;
+  word-break: break-all;
+  resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.copy-link.icon[data-copied] {
+  color: var(--good);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy-link[data-copied] svg {
+    stroke-dasharray: 24;
+    animation: copy-confirm .22s ease-out;
+  }
+}
+@keyframes copy-confirm {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}

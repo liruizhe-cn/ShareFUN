@@ -1,0 +1,31 @@
+# Runtime data & local previews
+data/
+.local-preview-data/
+bin/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Frontend build outputs & dependencies
+web/node_modules/
+web/dist/
+web/dist-demo/
+web/dist-pages/
+web/*.tsbuildinfo
+
+# Generated offline bundles & archives
+/ShareFUN-2.0-Welcome.html
+/ShareFUN-2.0-Preview.html
+/recovery.bundle
+*.zip
+
+# OS & editor junk
+*.log
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/

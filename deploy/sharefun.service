@@ -1,0 +1,25 @@
+[Unit]
+Description=ShareFUN 2.0
+After=network.target
+
+[Service]
+Type=simple
+User=sharefun
+Group=sharefun
+EnvironmentFile=/etc/sharefun.env
+WorkingDirectory=/opt/sharefun
+ExecStart=/opt/sharefun/bin/sharefun serve
+Restart=on-failure
+RestartSec=6
+TimeoutStopSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+StateDirectory=sharefun
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/sharefun
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

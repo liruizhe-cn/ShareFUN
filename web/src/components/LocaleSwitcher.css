@@ -1,0 +1,133 @@
+.locale-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.locale-trigger {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--sec);
+  font-size: 13px;
+  font-weight: 560;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.locale-trigger:hover:not(:disabled) {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.locale-trigger-caret {
+  color: var(--dim);
+  width: 14px;
+  height: 14px;
+}
+
+.locale-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 168px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.locale-item {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.locale-item:hover:not(:disabled) {
+  background: var(--hover-fill);
+  color: var(--ink);
+}
+
+.locale-item.active {
+  color: var(--blue);
+  background: var(--hint);
+  font-weight: 600;
+}
+
+.locale-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+
+.locale-sheet-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.locale-sheet-item.active {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.locale-inline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.locale-chip {
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--sec);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.locale-chip:hover:not(:disabled) {
+  background: var(--hover-fill);
+  color: var(--ink);
+}
+
+.locale-chip.active {
+  border-color: var(--blue);
+  background: var(--hint);
+  color: var(--blue);
+  font-weight: 620;
+}
+
+@media (max-width: 520px) {
+  .locale-inline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .locale-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .locale-trigger-label,
+  .locale-trigger-caret {
+    display: none;
+  }
+}

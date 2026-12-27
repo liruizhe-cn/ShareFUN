@@ -1,0 +1,335 @@
+.guest.guest-view {
+  font-variant-numeric: tabular-nums;
+  padding-block: clamp(24px, 7svh, 86px) 38px;
+  position: relative;
+}
+.guest-view .guest-art {
+  pointer-events: auto;
+  align-self: center;
+  min-width: 0;
+}
+.guest-view .guest-art canvas {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 16px;
+}
+.guest-view .guest-connecting {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: var(--sec);
+}
+.guest-view .guest-connecting svg {
+  color: var(--blue);
+}
+.guest.guest-view.guest-open {
+  width: min(100%, 950px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  column-gap: clamp(20px, 4vw, 62px);
+  text-align: left;
+}
+.guest-open .guest-heading {
+  grid-area: 1 / 1 / 2 / 2;
+  min-width: 0;
+}
+.guest-view.guest-open .guest-art {
+  grid-area: 1 / 2 / 2 / 3;
+}
+.guest-view.guest-open .guest-art canvas {
+  max-width: 100%;
+  max-height: unset;
+  margin: 0;
+}
+.guest-open .guest-kicker {
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+}
+.guest-open .guest-heading h1 {
+  font-size: clamp(30px, 3.35vw, 45px);
+  margin: 14px 0 0;
+  line-height: 1.24;
+  letter-spacing: -0.032em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.guest-open .guest-heading p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 14px 0;
+  color: var(--ink);
+}
+.guest-open .guest-heading p.guest-caption {
+  color: var(--sec);
+  margin: 10px 0 24px;
+}
+.guest-open .guest-heading .acts {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.guest-open .guest-heading .acts button {
+  min-height: 48px;
+  max-width: 100%;
+}
+.guest-open .guest-heading .muted {
+  min-height: 44px;
+}
+.guest-open .guest-heading .foot-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--dim);
+  text-wrap: balance;
+}
+.guest-open .guest-delivered,
+.guest-open .guest-failures {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--good);
+  font-size: 14px;
+  font-weight: 540;
+  margin-bottom: 20px;
+  line-height: 1.65;
+}
+.guest-open .guest-failures {
+  margin: 2px 0 9px;
+  color: var(--bad);
+}
+.guest-open .guest-failures span {
+  flex: 1;
+}
+.guest-open .guest-failures button {
+  min-height: 44px;
+  gap: 5px;
+  color: var(--blue);
+}
+.guest-open .guest-preview-tip {
+  display: block;
+  text-wrap: pretty;
+  padding: 12px 0 4px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.guest-open .guest-files {
+  grid-column: 1/-1;
+  min-width: 0;
+  margin-top: clamp(22px, 4vh, 60px);
+}
+.guest-open .guest-files .section {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.guest-open .guest-files .section h2 {
+  font-size: 20px;
+  font-weight: 585;
+}
+.guest-open .guest-file-row {
+  gap: 14px;
+  min-height: 76px;
+  padding: 10px 0;
+}
+.guest-open .guest-file-row .cell {
+  gap: 14px;
+  overflow: visible;
+}
+.guest-open .guest-file-row .cell > span:last-child {
+  flex: 1;
+}
+.guest-open .guest-file-row .line {
+  flex-wrap: nowrap;
+}
+.guest-open .guest-file-row .icon {
+  width: 44px;
+  min-height: 44px;
+  color: var(--sec);
+}
+.guest-open .guest-file-row .neg {
+  color: var(--bad);
+}
+.guest-open .guest-file-row .icon:hover {
+  color: var(--blue);
+}
+.guest-open .guest-file-row .muted {
+  font-size: 14px;
+}
+.guest-open .guest-file-row .icon svg {
+  width: 18px;
+  height: 18px;
+}
+.guest-open .guest-file-row progress {
+  display: block;
+  appearance: none;
+  background: var(--soft);
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  height: 4px;
+  width: 100%;
+  overflow: hidden;
+  accent-color: var(--blue);
+}
+.guest-open .guest-file-row progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+.guest-open .guest-file-row progress::-webkit-progress-value {
+  background: var(--blue);
+  transition: width 0.24s var(--out);
+}
+.guest-open .guest-file-row:has(input:checked) b {
+  color: var(--blue);
+}
+.guest-open .guest-file-row label:has(input) {
+  cursor: pointer;
+}
+.guest-open .guest-file-row label input {
+  accent-color: var(--blue);
+  margin: 0 0 0 3px;
+}
+.guest-open .guest-file-row .line button {
+  flex: none;
+}
+.guest-open .guest-file-row .cell b {
+  color: var(--ink);
+}
+.guest-open.guest-hover::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0 -18px;
+  border: 2px solid var(--blue);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--blue) 4%, transparent);
+}
+@media (max-width: 740px) {
+  .guest.guest-view {
+    padding-top: 10px;
+  }
+  .guest.guest-view.guest-open {
+    display: block;
+    text-align: center;
+    width: min(100%, 560px);
+  }
+  .guest-view.guest-open .guest-art canvas {
+    margin: 0 auto 15px;
+    max-height: clamp(112px, 21svh, 180px);
+    width: 100%;
+  }
+  .guest-open .guest-kicker,
+  .guest-open .guest-heading .acts,
+  .guest-open .guest-delivered {
+    justify-content: center;
+  }
+  .guest-open .guest-heading h1 {
+    font-size: clamp(26px, 7vw, 33px);
+    margin-top: 8px;
+  }
+  .guest-open .guest-heading p.guest-caption {
+    font-size: 14px;
+    margin: 10px 0 18px;
+    text-wrap: pretty;
+  }
+  .guest-open .guest-heading .acts button {
+    padding: 0 14px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .guest-open .guest-file-row {
+    gap: 5px;
+    min-height: 68px;
+  }
+  .guest-open .guest-files .section h2 {
+    font-size: 18px;
+  }
+  .guest-open .guest-file-row .cell {
+    gap: 10px;
+  }
+  .guest-open .guest-file-row .cell b {
+    font-size: 14px;
+  }
+  .guest-open .guest-file-row .cell small,
+  .guest-open .guest-preview-tip {
+    font-size: 12px;
+  }
+  .guest-open .guest-files {
+    margin-top: 15px;
+  }
+  .guest-open .guest-file-row .line {
+    gap: 0 !important;
+  }
+  .guest-open.guest-hover::before {
+    inset: 0 -8px;
+  }
+}
+@media (max-width: 430px) {
+  .guest-open .guest-file-row .file {
+    display: none;
+  }
+  .guest-open .guest-file-row .status {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guest-open .guest-kicker,
+  .guest-open .guest-heading h1,
+  .guest-open .guest-heading p.guest-caption,
+  .guest-open .guest-delivered,
+  .guest-open .guest-file-row:nth-child(-n + 6) {
+    animation: guest-ink 0.26s var(--out) backwards;
+  }
+  .guest-open .guest-heading p.guest-caption {
+    animation-delay: 0.05s;
+  }
+  .guest-open .guest-file-row:nth-child(3) {
+    animation-delay: 0.04s;
+  }
+  .guest-open .guest-file-row:nth-child(4) {
+    animation-delay: 0.065s;
+  }
+  .guest-open .guest-file-row:nth-child(5) {
+    animation-delay: 0.085s;
+  }
+  .guest-view .guest-connecting svg {
+    animation: guest-wait 0.85s linear infinite;
+  }
+  .guest-open .guest-delivered svg {
+    animation: guest-check 0.4s var(--out) both;
+  }
+  @keyframes guest-ink {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  @keyframes guest-check {
+    from {
+      opacity: 0;
+      transform: scale(0.62);
+    }
+    65% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes guest-wait {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+.guest-open .selection-dock{position:sticky;top:12px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:8px 9px 8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--sheet);font-size:14px;box-shadow:0 8px 26px #0e25500c;animation:handoff-in .24s var(--out)}
+.selection-dock .primary{min-height:44px;padding:0 14px;gap:6px;font-size:14px;white-space:nowrap}
+@media(max-width:740px){
+.guest-open:has(.selection-dock){padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+.guest-open .selection-dock{position:fixed;top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:12px;right:12px;margin:0;box-shadow:0 4px 32px #0618401a;font-size:13px;z-index:8}
+.guest-open .guest-heading .acts button,.guest-files button.icon{min-height:44px}
+}

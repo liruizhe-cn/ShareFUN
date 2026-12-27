@@ -1,0 +1,18 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import './workspace.css'
+import { I18nProvider } from './lib/i18n'
+import App from './App'
+import './layout.css'
+import { initMobileViewportSync } from './lib/mobile'
+
+initMobileViewportSync()
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <I18nProvider>
+      <App />
+    </I18nProvider>
+  </StrictMode>,
+)

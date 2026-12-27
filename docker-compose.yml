@@ -1,0 +1,60 @@
+name: sharefun
+
+services:
+  sharefun:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sharefun:${SHAREFUN_VERSION:-2.0.0}
+    container_name: sharefun-app
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    user: "${SHAREFUN_UID:-10001}:${SHAREFUN_GID:-10001}"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    ports:
+      # Safe default binds loopback only; set SHAREFUN_BIND_ADDR=100.x.y.z for direct Tailscale access
+      - "${SHAREFUN_BIND_ADDR:-127.0.0.1}:${SHAREFUN_PORT:-18090}:18090"
+    volumes:
+      - "${SHAREFUN_DATA_DIR:-./data}:/data:rw"
+    env_file:
+      - .env
+    environment:
+      - SHAREFUN_LISTEN_ADDR=:18090
+      - SHAREFUN_DATA_DIR=/data
+      - GOMEMLIMIT=${SHAREFUN_GOMEMLIMIT:-384MiB}
+      - GOGC=${SHAREFUN_GOGC:-80}
+      - TZ=${TZ:-Asia/Shanghai}
+    networks:
+      - sharefun_net
+    mem_limit: ${SHAREFUN_MEM_LIMIT:-512m}
+    memswap_limit: ${SHAREFUN_MEM_LIMIT:-512m}
+    cpus: "${SHAREFUN_CPU_LIMIT:-2.0}"
+    pids_limit: 256
+    ulimits:
+      nofile:
+        soft: 16384
+        hard: 65536
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+        compress: "true"
+    healthcheck:
+      test: ["CMD", "/sharefun", "healthcheck", "--url", "http://127.0.0.1:18090/api/ready", "--timeout", "3s"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  sharefun_net:
+    name: sharefun_net
+    driver: bridge
